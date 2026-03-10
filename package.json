@@ -1,6 +1,6 @@
 {
   "name": "raw-creative-engine",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "AI-powered ad creative production system for charter school enrollment marketing",
   "main": "server.js",
   "scripts": {
@@ -13,11 +13,9 @@
   "dependencies": {
     "express": "^4.18.2",
     "multer": "^1.4.5-lts.1",
-    "canvas": "^2.11.2",
     "archiver": "^6.0.1",
     "openai": "^4.52.0",
     "@anthropic-ai/sdk": "^0.24.0",
-    "sharp": "^0.33.2",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1"
   }

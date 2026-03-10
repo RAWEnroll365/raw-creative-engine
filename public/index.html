@@ -45,7 +45,7 @@
         <div class="progress-line"></div>
         <button class="progress-step" data-step="4">
           <span class="step-num">4</span>
-          <span class="step-label">Design</span>
+          <span class="step-label">Templates</span>
         </button>
         <div class="progress-line"></div>
         <button class="progress-step" data-step="5">
@@ -244,16 +244,30 @@
         </div>
       </section>
 
-      <!-- ═══ STEP 4: Design Direction ═══ -->
+      <!-- ═══ STEP 4: Select Templates ═══ -->
       <section class="wizard-step" id="step4">
         <div class="step-header">
-          <h2>Design Direction</h2>
-          <p>Choose templates, sizes, and customize the look.</p>
+          <h2>Select Templates</h2>
+          <p>Pick the templates you want to use for this campaign.</p>
+          <div class="mode-badge" id="modeBadge" style="display:none"></div>
         </div>
 
-        <div class="form-section-title">Templates</div>
+        <div class="template-toolbar">
+          <div class="template-search">
+            <input type="text" id="templateSearch" placeholder="Search templates...">
+          </div>
+          <div class="template-actions">
+            <button class="btn-ghost" id="btnSelectAll">Select All</button>
+            <button class="btn-ghost" id="btnDeselectAll">Deselect All</button>
+            <span class="template-count" id="templateCount">0 selected</span>
+          </div>
+        </div>
+
         <div class="template-grid" id="templateGrid">
-          <!-- Populated by JS -->
+          <div class="template-loading">
+            <div class="spinner"></div>
+            <span>Loading templates...</span>
+          </div>
         </div>
 
         <div class="form-section-title" style="margin-top:2rem">Ad Sizes</div>
