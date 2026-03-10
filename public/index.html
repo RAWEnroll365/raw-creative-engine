@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAW Creative Engine</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="logo">RAW <span>Creative Engine</span></h1>
+      </div>
+      <div class="header-right">
+        <button class="btn-ghost" id="btnLoadSaved" title="Load saved settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Recent
+        </button>
+        <span class="header-divider"></span>
+        <span class="team-badge">Internal Tool</span>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="wizard-progress">
+      <div class="progress-steps">
+        <button class="progress-step active" data-step="1">
+          <span class="step-num">1</span>
+          <span class="step-label">School Info</span>
+        </button>
+        <div class="progress-line"></div>
+        <button class="progress-step" data-step="2">
+          <span class="step-num">2</span>
+          <span class="step-label">Assets</span>
+        </button>
+        <div class="progress-line"></div>
+        <button class="progress-step" data-step="3">
+          <span class="step-num">3</span>
+          <span class="step-label">Ad Copy</span>
+        </button>
+        <div class="progress-line"></div>
+        <button class="progress-step" data-step="4">
+          <span class="step-num">4</span>
+          <span class="step-label">Design</span>
+        </button>
+        <div class="progress-line"></div>
+        <button class="progress-step" data-step="5">
+          <span class="step-num">5</span>
+          <span class="step-label">Generate</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Wizard Content -->
+    <main class="wizard-content">
+
+      <!-- ═══ STEP 1: School Info ═══ -->
+      <section class="wizard-step active" id="step1">
+        <div class="step-header">
+          <h2>School Information</h2>
+          <p>Enter the charter school's enrollment details and branding.</p>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="schoolName">School Name *</label>
+            <input type="text" id="schoolName" placeholder="e.g., Bright Horizons Academy" required>
+          </div>
+
+          <div class="form-group">
+            <label for="schoolLocation">Location</label>
+            <input type="text" id="schoolLocation" placeholder="e.g., Phoenix, AZ">
+          </div>
+
+          <div class="form-group">
+            <label for="schoolGrades">Grades Served</label>
+            <input type="text" id="schoolGrades" placeholder="e.g., K-8, 6-12, PreK-5">
+          </div>
+
+          <div class="form-group">
+            <label for="schoolDeadline">Enrollment Deadline</label>
+            <input type="text" id="schoolDeadline" placeholder="e.g., March 15, 2026">
+          </div>
+
+          <div class="form-group">
+            <label for="schoolContact">Contact Info</label>
+            <input type="text" id="schoolContact" placeholder="Phone, email, or website">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="schoolPrograms">Key Programs</label>
+            <textarea id="schoolPrograms" rows="2" placeholder="e.g., STEM program, Dual Language Immersion, Arts Academy, Sports"></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="schoolUSPs">Unique Selling Points</label>
+            <textarea id="schoolUSPs" rows="2" placeholder="e.g., Free transportation, 1:1 devices, 95% graduation rate, small class sizes"></textarea>
+          </div>
+        </div>
+
+        <div class="form-section-title">Branding</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="brandPrimary">Primary Brand Color</label>
+            <div class="color-input-wrap">
+              <input type="color" id="brandPrimary" value="#1a1a2e">
+              <input type="text" id="brandPrimaryHex" value="#1a1a2e" class="color-hex">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="brandSecondary">Secondary / Accent Color</label>
+            <div class="color-input-wrap">
+              <input type="color" id="brandSecondary" value="#e94560">
+              <input type="text" id="brandSecondaryHex" value="#e94560" class="color-hex">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>School Logo</label>
+            <div class="upload-zone" id="logoUpload">
+              <input type="file" id="logoFile" accept="image/*" hidden>
+              <div class="upload-placeholder" id="logoPlaceholder">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Upload logo</span>
+              </div>
+              <img id="logoPreview" class="upload-preview" style="display:none">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ STEP 2: Upload Assets ═══ -->
+      <section class="wizard-step" id="step2">
+        <div class="step-header">
+          <h2>Upload Assets</h2>
+          <p>Add school photos and reference ads for style inspiration.</p>
+        </div>
+
+        <div class="form-section-title">School Photos (1-3 hero images)</div>
+        <div class="upload-multi-zone" id="photosUpload">
+          <input type="file" id="photosFile" accept="image/*" multiple hidden>
+          <div class="upload-multi-placeholder" id="photosPlaceholder">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Drop photos here or click to upload</span>
+            <small>PNG, JPG up to 20MB each</small>
+          </div>
+          <div class="upload-multi-previews" id="photosPreviews"></div>
+        </div>
+
+        <div class="form-section-title" style="margin-top:2rem">Reference / Example Ads (1-3 for style analysis)</div>
+        <div class="upload-multi-zone" id="refsUpload">
+          <input type="file" id="refsFile" accept="image/*" multiple hidden>
+          <div class="upload-multi-placeholder" id="refsPlaceholder">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Drop reference ads here or click to upload</span>
+            <small>These will be analyzed by AI for visual style cues</small>
+          </div>
+          <div class="upload-multi-previews" id="refsPreviews"></div>
+        </div>
+
+        <button class="btn-secondary" id="btnAnalyzeStyle" style="margin-top:1rem" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Analyze Reference Style with AI
+        </button>
+
+        <div id="styleAnalysisResult" class="analysis-result" style="display:none">
+          <h4>Style Analysis</h4>
+          <div id="styleAnalysisContent"></div>
+        </div>
+      </section>
+
+      <!-- ═══ STEP 3: Ad Copy ═══ -->
+      <section class="wizard-step" id="step3">
+        <div class="step-header">
+          <h2>Ad Copy</h2>
+          <p>Provide your ad copy or generate variations with AI.</p>
+        </div>
+
+        <div class="toggle-group">
+          <button class="toggle-btn active" id="toggleProvide">I'll provide copy</button>
+          <button class="toggle-btn" id="toggleGenerate">Generate with AI</button>
+        </div>
+
+        <!-- Provide Copy Mode -->
+        <div id="copyProvideMode">
+          <div id="copyVariations">
+            <div class="copy-variation" data-index="0">
+              <div class="copy-var-header">
+                <span class="copy-var-label">Variation 1</span>
+                <button class="btn-icon btn-remove-copy" title="Remove" style="display:none">×</button>
+              </div>
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label>Primary Text <small>(above the ad in Meta)</small></label>
+                  <textarea class="copy-primaryText" rows="2" placeholder="The compelling hook text that appears above your ad image..."></textarea>
+                </div>
+                <div class="form-group full-width">
+                  <label>Headline <small>(on the ad image)</small></label>
+                  <input type="text" class="copy-headline" placeholder="Short punchy headline (5-8 words)">
+                </div>
+                <div class="form-group">
+                  <label>Description</label>
+                  <input type="text" class="copy-description" placeholder="Brief supporting text">
+                </div>
+                <div class="form-group">
+                  <label>CTA Button Text</label>
+                  <input type="text" class="copy-cta" placeholder="e.g., Enroll Now">
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn-secondary" id="btnAddCopy" style="margin-top:1rem">
+            + Add Another Variation
+          </button>
+        </div>
+
+        <!-- Generate Copy Mode -->
+        <div id="copyGenerateMode" style="display:none">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="copyInstructions">Copy Instructions / Angle</label>
+              <textarea id="copyInstructions" rows="3" placeholder="e.g., Focus on urgency and limited spots. Target parents of middle schoolers. Emphasize the STEM program."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="copyCount">Number of Variations</label>
+              <select id="copyCount">
+                <option value="3">3 variations</option>
+                <option value="6" selected>6 variations</option>
+                <option value="9">9 variations</option>
+                <option value="12">12 variations</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" id="btnGenerateCopy" style="margin-top:1rem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Generate Copy with Claude
+          </button>
+          <div id="generatedCopyResult" style="display:none"></div>
+        </div>
+      </section>
+
+      <!-- ═══ STEP 4: Design Direction ═══ -->
+      <section class="wizard-step" id="step4">
+        <div class="step-header">
+          <h2>Design Direction</h2>
+          <p>Choose templates, sizes, and customize the look.</p>
+        </div>
+
+        <div class="form-section-title">Templates</div>
+        <div class="template-grid" id="templateGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="form-section-title" style="margin-top:2rem">Ad Sizes</div>
+        <div class="size-options">
+          <label class="size-check">
+            <input type="checkbox" name="adSize" value="1080x1080" checked>
+            <span class="size-label">
+              <strong>1080 × 1080</strong>
+              <small>Feed / Square</small>
+            </span>
+          </label>
+          <label class="size-check">
+            <input type="checkbox" name="adSize" value="1080x1920" checked>
+            <span class="size-label">
+              <strong>1080 × 1920</strong>
+              <small>Story / Reels</small>
+            </span>
+          </label>
+          <label class="size-check">
+            <input type="checkbox" name="adSize" value="1200x628">
+            <span class="size-label">
+              <strong>1200 × 628</strong>
+              <small>Link Ad</small>
+            </span>
+          </label>
+          <label class="size-check" id="customSizeCheck">
+            <input type="checkbox" name="adSize" value="custom">
+            <span class="size-label">
+              <strong>Custom</strong>
+              <small>Enter dimensions</small>
+            </span>
+          </label>
+        </div>
+        <div class="custom-size-inputs" id="customSizeInputs" style="display:none">
+          <input type="number" id="customW" placeholder="Width" value="1080" min="100" max="4096">
+          <span>×</span>
+          <input type="number" id="customH" placeholder="Height" value="1080" min="100" max="4096">
+        </div>
+
+        <div class="form-section-title" style="margin-top:2rem">Typography</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="headlineFont">Headline Font</label>
+            <select id="headlineFont">
+              <option value="Arial Black, Arial">Arial Black (Bold)</option>
+              <option value="Impact, Arial Black">Impact (Condensed)</option>
+              <option value="Georgia, serif">Georgia (Serif)</option>
+              <option value="Verdana, sans-serif">Verdana (Clean)</option>
+              <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
+              <option value="Palatino, serif">Palatino (Elegant)</option>
+              <option value="Courier New, monospace">Courier New (Mono)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bodyFont">Body / CTA Font</label>
+            <select id="bodyFont">
+              <option value="Arial, sans-serif">Arial (Default)</option>
+              <option value="Verdana, sans-serif">Verdana</option>
+              <option value="Georgia, serif">Georgia (Serif)</option>
+              <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
+              <option value="Tahoma, sans-serif">Tahoma</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="overlayOpacity">Overlay Opacity</label>
+            <div class="range-wrap">
+              <input type="range" id="overlayOpacity" min="0" max="100" value="55">
+              <span class="range-value" id="overlayOpacityVal">55%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section-title" style="margin-top:2rem">Custom Design Instructions</div>
+        <div class="form-group full-width">
+          <textarea id="designInstructions" rows="3" placeholder="e.g., Put the headline at the top, school photo large in center, CTA button at bottom, use school colors as gradient overlay"></textarea>
+        </div>
+      </section>
+
+      <!-- ═══ STEP 5: Preview & Generate ═══ -->
+      <section class="wizard-step" id="step5">
+        <div class="step-header">
+          <h2>Preview & Generate</h2>
+          <p>Preview your creatives and batch generate all variations.</p>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="preview-section">
+          <div class="preview-controls">
+            <div class="form-group">
+              <label for="previewTemplate">Template</label>
+              <select id="previewTemplate"></select>
+            </div>
+            <div class="form-group">
+              <label for="previewSize">Size</label>
+              <select id="previewSize">
+                <option value="1080x1080">1080×1080 Feed</option>
+                <option value="1080x1920">1080×1920 Story</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="previewCopy">Copy Variation</label>
+              <select id="previewCopy"></select>
+            </div>
+            <button class="btn-secondary" id="btnRefreshPreview">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Refresh Preview
+            </button>
+          </div>
+
+          <div class="preview-canvas-wrap" id="previewWrap">
+            <canvas id="previewCanvas"></canvas>
+            <div class="preview-loading" id="previewLoading" style="display:none">
+              <div class="spinner"></div>
+              <span>Rendering preview...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generation Summary -->
+        <div class="generation-summary" id="genSummary">
+          <h4>Generation Summary</h4>
+          <div id="genSummaryContent"></div>
+        </div>
+
+        <div class="generate-actions">
+          <button class="btn-primary btn-large" id="btnGenerate">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Generate All Creatives & Download ZIP
+          </button>
+        </div>
+
+        <!-- Progress -->
+        <div class="generation-progress" id="genProgress" style="display:none">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="genProgressBar"></div>
+          </div>
+          <p id="genProgressText">Generating creatives...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation -->
+    <footer class="wizard-nav">
+      <button class="btn-ghost" id="btnPrev" style="visibility:hidden">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+      <button class="btn-primary" id="btnNext">
+        Next
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </footer>
+
+    <!-- Saved Projects Modal -->
+    <div class="modal-overlay" id="savedModal" style="display:none">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Recent Projects</h3>
+          <button class="btn-icon modal-close" id="btnCloseSaved">×</button>
+        </div>
+        <div class="modal-body" id="savedList">
+          <p class="empty-state">No saved projects yet. Your settings will be saved automatically.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/storage.js"></script>
+  <script src="/js/templates.js"></script>
+  <script src="/js/preview.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
