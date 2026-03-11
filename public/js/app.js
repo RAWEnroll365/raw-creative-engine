@@ -42,6 +42,10 @@
     $('#btnPrev').style.visibility = step === 1 ? 'hidden' : 'visible';
     $('#btnNext').style.display = step === state.totalSteps ? 'none' : '';
 
+    // Update progress fill bar
+    const fill = $('#progressFill');
+    if (fill) fill.style.width = ((step / state.totalSteps) * 100) + '%';
+
     if (step === 4) initTemplateStep();
     if (step === 5) initGenerateStep();
     autoSave();

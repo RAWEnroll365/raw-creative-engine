@@ -6,18 +6,19 @@
   <title>RAW Creative Engine</title>
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <div id="app">
     <!-- Header -->
     <header class="app-header">
       <div class="header-left">
-        <h1 class="logo">RAW <span>Creative Engine</span></h1>
+        <h1 class="logo"><span class="logo-mark">R</span>RAW <span class="logo-light">Creative Engine</span></h1>
       </div>
       <div class="header-right">
         <button class="btn-ghost" id="btnLoadSaved" title="Load saved settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           Recent
         </button>
         <span class="header-divider"></span>
@@ -27,27 +28,26 @@
 
     <!-- Progress Bar -->
     <div class="wizard-progress">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
       <div class="progress-steps">
         <button class="progress-step active" data-step="1">
           <span class="step-num">1</span>
           <span class="step-label">School Info</span>
         </button>
-        <div class="progress-line"></div>
         <button class="progress-step" data-step="2">
           <span class="step-num">2</span>
           <span class="step-label">Assets</span>
         </button>
-        <div class="progress-line"></div>
         <button class="progress-step" data-step="3">
           <span class="step-num">3</span>
           <span class="step-label">Ad Copy</span>
         </button>
-        <div class="progress-line"></div>
         <button class="progress-step" data-step="4">
           <span class="step-num">4</span>
           <span class="step-label">Templates</span>
         </button>
-        <div class="progress-line"></div>
         <button class="progress-step" data-step="5">
           <span class="step-num">5</span>
           <span class="step-label">Generate</span>
@@ -58,9 +58,10 @@
     <!-- Wizard Content -->
     <main class="wizard-content">
 
-      <!-- ═══ STEP 1: School Info ═══ -->
+      <!-- STEP 1: School Info -->
       <section class="wizard-step active" id="step1">
         <div class="step-header">
+          <span class="step-tag">Step 1</span>
           <h2>School Information</h2>
           <p>Enter the charter school's enrollment details and branding.</p>
         </div>
@@ -125,7 +126,7 @@
             <div class="upload-zone" id="logoUpload">
               <input type="file" id="logoFile" accept="image/*" hidden>
               <div class="upload-placeholder" id="logoPlaceholder">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 <span>Upload logo</span>
               </div>
               <img id="logoPreview" class="upload-preview" style="display:none">
@@ -134,9 +135,10 @@
         </div>
       </section>
 
-      <!-- ═══ STEP 2: Upload Assets ═══ -->
+      <!-- STEP 2: Upload Assets -->
       <section class="wizard-step" id="step2">
         <div class="step-header">
+          <span class="step-tag">Step 2</span>
           <h2>Upload Assets</h2>
           <p>Add school photos and reference ads for style inspiration.</p>
         </div>
@@ -174,9 +176,10 @@
         </div>
       </section>
 
-      <!-- ═══ STEP 3: Ad Copy ═══ -->
+      <!-- STEP 3: Ad Copy -->
       <section class="wizard-step" id="step3">
         <div class="step-header">
+          <span class="step-tag">Step 3</span>
           <h2>Ad Copy</h2>
           <p>Provide your ad copy or generate variations with AI.</p>
         </div>
@@ -192,7 +195,7 @@
             <div class="copy-variation" data-index="0">
               <div class="copy-var-header">
                 <span class="copy-var-label">Variation 1</span>
-                <button class="btn-icon btn-remove-copy" title="Remove" style="display:none">×</button>
+                <button class="btn-icon btn-remove-copy" title="Remove" style="display:none">&times;</button>
               </div>
               <div class="form-grid">
                 <div class="form-group full-width">
@@ -244,9 +247,10 @@
         </div>
       </section>
 
-      <!-- ═══ STEP 4: Select Templates ═══ -->
+      <!-- STEP 4: Select Templates -->
       <section class="wizard-step" id="step4">
         <div class="step-header">
+          <span class="step-tag">Step 4</span>
           <h2>Select Templates</h2>
           <p>Pick the templates you want to use for this campaign.</p>
           <div class="mode-badge" id="modeBadge" style="display:none"></div>
@@ -254,6 +258,7 @@
 
         <div class="template-toolbar">
           <div class="template-search">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <input type="text" id="templateSearch" placeholder="Search templates...">
           </div>
           <div class="template-actions">
@@ -275,21 +280,21 @@
           <label class="size-check">
             <input type="checkbox" name="adSize" value="1080x1080" checked>
             <span class="size-label">
-              <strong>1080 × 1080</strong>
+              <strong>1080 &times; 1080</strong>
               <small>Feed / Square</small>
             </span>
           </label>
           <label class="size-check">
             <input type="checkbox" name="adSize" value="1080x1920" checked>
             <span class="size-label">
-              <strong>1080 × 1920</strong>
+              <strong>1080 &times; 1920</strong>
               <small>Story / Reels</small>
             </span>
           </label>
           <label class="size-check">
             <input type="checkbox" name="adSize" value="1200x628">
             <span class="size-label">
-              <strong>1200 × 628</strong>
+              <strong>1200 &times; 628</strong>
               <small>Link Ad</small>
             </span>
           </label>
@@ -303,7 +308,7 @@
         </div>
         <div class="custom-size-inputs" id="customSizeInputs" style="display:none">
           <input type="number" id="customW" placeholder="Width" value="1080" min="100" max="4096">
-          <span>×</span>
+          <span>&times;</span>
           <input type="number" id="customH" placeholder="Height" value="1080" min="100" max="4096">
         </div>
 
@@ -346,9 +351,10 @@
         </div>
       </section>
 
-      <!-- ═══ STEP 5: Preview & Generate ═══ -->
+      <!-- STEP 5: Preview & Generate -->
       <section class="wizard-step" id="step5">
         <div class="step-header">
+          <span class="step-tag">Step 5</span>
           <h2>Preview & Generate</h2>
           <p>Preview your creatives and batch generate all variations.</p>
         </div>
@@ -363,8 +369,8 @@
             <div class="form-group">
               <label for="previewSize">Size</label>
               <select id="previewSize">
-                <option value="1080x1080">1080×1080 Feed</option>
-                <option value="1080x1920">1080×1920 Story</option>
+                <option value="1080x1080">1080&times;1080 Feed</option>
+                <option value="1080x1920">1080&times;1920 Story</option>
               </select>
             </div>
             <div class="form-group">
@@ -373,7 +379,7 @@
             </div>
             <button class="btn-secondary" id="btnRefreshPreview">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-              Refresh Preview
+              Refresh
             </button>
           </div>
 
@@ -426,7 +432,7 @@
       <div class="modal">
         <div class="modal-header">
           <h3>Recent Projects</h3>
-          <button class="btn-icon modal-close" id="btnCloseSaved">×</button>
+          <button class="btn-icon modal-close" id="btnCloseSaved">&times;</button>
         </div>
         <div class="modal-body" id="savedList">
           <p class="empty-state">No saved projects yet. Your settings will be saved automatically.</p>
