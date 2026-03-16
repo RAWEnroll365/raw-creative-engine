@@ -661,6 +661,7 @@ input[type="range"] {
   font-weight: 700;
   letter-spacing: 0.02em;
 }
+.mode-badge.mode-falai { background: #EDE9FE; color: #6D28D9; }
 .mode-badge.mode-templated { background: var(--accent-light); color: var(--accent); }
 .mode-badge.mode-canvas { background: #FEF3C7; color: #92400E; }
 

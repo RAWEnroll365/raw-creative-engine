@@ -11,13 +11,15 @@ AI-powered ad creative production system for charter school enrollment marketing
 5. Browse and select from your professionally-designed Templated.io templates
 6. Batch-render all variations as PNG files → download as ZIP
 
-## Architecture: Dual-Mode Rendering
+## Architecture: Triple-Mode Rendering
 
-**Templated.io Mode** (primary) — Your editor creates 30-50 professional templates on [Templated.io](https://templated.io). The app fetches your template library, displays thumbnails, and renders creatives by swapping dynamic layers (photos, text, logo, colors) per school.
+**FAL.ai Mode** (highest priority) — When `FAL_KEY` is set, the system uses FLUX Kontext AI to generate ad creatives. Your Templated.io templates serve as visual style references — the AI understands each template's layout, colors, and composition, then generates new variations with your school's content (photos, copy, brand colors). Your team never writes prompts; everything is automated from the form data.
 
-**Canvas Fallback Mode** — When no `TEMPLATED_API_KEY` is configured, the app uses 8 built-in server-side Canvas templates. Useful for testing or as a backup.
+**Templated.io Mode** — When only `TEMPLATED_API_KEY` is configured, the app renders creatives by swapping dynamic layers (photos, text, logo, colors) on your editor-designed templates. Pixel-perfect, predictable output.
 
-The mode is auto-detected on startup and displayed as a badge in the UI.
+**Canvas Fallback Mode** — When no API keys are configured, the app uses 8 built-in server-side Canvas templates. Useful for testing.
+
+The mode is auto-detected on startup (FAL.ai > Templated.io > Canvas) and displayed as a badge in the UI.
 
 ## Quick Start
 
@@ -44,6 +46,19 @@ Set these in Railway dashboard or in your `.env` file:
 | `OPENAI_API_KEY` | For style analysis | GPT-4o Vision API key for analyzing reference ads |
 | `ANTHROPIC_API_KEY` | For copy generation | Claude API key for optional ad copy generation |
 | `TEMPLATED_API_KEY` | For pro templates | Templated.io API key — enables professional template rendering |
+| `FAL_KEY` | For AI generation | FAL.ai API key — enables FLUX AI creative generation (~$0.04/image) |
+
+## FAL.ai Setup (Recommended)
+
+1. Sign up at [fal.ai](https://fal.ai)
+2. Get your API key from the dashboard
+3. Add it to your `.env` file as `FAL_KEY`
+4. Also add your `TEMPLATED_API_KEY` so your templates serve as style references
+5. Restart the server — the mode badge will switch to purple "FAL.ai (FLUX)"
+
+**How it works**: Your Templated.io templates become the visual style guide. When generating, FLUX Kontext takes each template image and re-creates it with the school's specific content (photos, headline, CTA, brand colors). No prompt engineering needed — your team just fills in the form and clicks Generate.
+
+**Cost**: ~$0.04 per image. At 300 creatives/week = ~$50/month.
 
 ## Templated.io Setup
 
@@ -96,9 +111,10 @@ The app will try all accepted name variants, so use whichever feels natural. Any
 2. Create new project on [Railway](https://railway.app)
 3. Connect your GitHub repo
 4. Add environment variables in Railway dashboard:
+   - `FAL_KEY`
+   - `TEMPLATED_API_KEY`
    - `OPENAI_API_KEY`
    - `ANTHROPIC_API_KEY`
-   - `TEMPLATED_API_KEY`
 5. Railway auto-deploys on push
 
 The `railway.json` config is already included.
@@ -107,7 +123,7 @@ The `railway.json` config is already included.
 
 - **Frontend**: Vanilla HTML/CSS/JS (no framework)
 - **Backend**: Node.js + Express
-- **Rendering**: Templated.io API (primary) / HTML5 Canvas fallback
+- **Rendering**: FAL.ai FLUX Kontext (primary) / Templated.io API / HTML5 Canvas fallback
 - **AI**: OpenAI GPT-4o Vision (style analysis), Anthropic Claude Sonnet (copy)
 - **Export**: archiver for ZIP generation
 

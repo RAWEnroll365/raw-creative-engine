@@ -15,7 +15,7 @@
     refFiles: [],
     logoFile: null,
     styleAnalysis: null,
-    renderMode: 'canvas', // 'templated' or 'canvas'
+    renderMode: 'canvas', // 'falai', 'templated', or 'canvas'
     allTemplates: [],      // fetched from API
     selectedTemplates: [],  // IDs of selected templates
     copyVariations: [{ primaryText: '', headline: '', description: '', cta: '' }],
@@ -291,13 +291,17 @@
 
       // Show mode badge
       const badge = $('#modeBadge');
-      if (data.mode === 'templated') {
+      if (data.mode === 'falai') {
+        badge.className = 'mode-badge mode-falai';
+        badge.textContent = '\u2728 FAL.ai (FLUX) \u2014 ' + data.templates.length + ' style references';
+        badge.style.display = 'inline-flex';
+      } else if (data.mode === 'templated') {
         badge.className = 'mode-badge mode-templated';
         badge.textContent = '\u2713 Templated.io connected \u2014 ' + data.templates.length + ' templates';
         badge.style.display = 'inline-flex';
       } else {
         badge.className = 'mode-badge mode-canvas';
-        badge.textContent = '\u26a0 Canvas fallback \u2014 add TEMPLATED_API_KEY for custom templates';
+        badge.textContent = '\u26a0 Canvas fallback \u2014 add FAL_KEY or TEMPLATED_API_KEY';
         badge.style.display = 'inline-flex';
       }
 
@@ -487,7 +491,7 @@
       <div class="gen-stat"><strong>${state.selectedTemplates.length}</strong> template(s) selected</div>
       <div class="gen-stat"><strong>${sizes.length}</strong> size(s): ${sizes.map((s) => `${s.w}\u00d7${s.h}`).join(', ')}</div>
       <div class="gen-stat"><strong>${copies.length || 1}</strong> copy variation(s)</div>
-      <div class="gen-stat"><strong>Rendering via:</strong> ${state.renderMode === 'templated' ? 'Templated.io API' : 'Canvas (built-in)'}</div>
+      <div class="gen-stat"><strong>Rendering via:</strong> ${state.renderMode === 'falai' ? 'FAL.ai FLUX (AI generation)' : state.renderMode === 'templated' ? 'Templated.io API' : 'Canvas (built-in)'}</div>
       <div class="gen-stat" style="margin-top:0.5rem;font-size:1rem"><strong>${total} total creatives</strong> will be generated</div>
     `;
 
@@ -500,7 +504,7 @@
     const copyIdx = parseInt($('#previewCopy')?.value) || 0;
     const copy = state.copyVariations[copyIdx] || {};
 
-    if (state.renderMode === 'templated') {
+    if (state.renderMode === 'falai' || state.renderMode === 'templated') {
       // Show template thumbnail as preview
       const t = state.allTemplates.find((x) => x.id === templateId);
       const wrap = $('#previewWrap');
@@ -581,13 +585,17 @@
         bodyFont: $('#bodyFont')?.value || 'Arial, sans-serif',
         overlayOpacity: parseInt($('#overlayOpacity')?.value || 55) / 100,
         schoolName: $('#schoolName').value || 'School',
+        styleAnalysis: state.styleAnalysis || null,
+        designInstructions: $('#designInstructions')?.value || '',
       };
       formData.append('config', JSON.stringify(config));
 
       bar.style.width = '40%';
-      text.textContent = state.renderMode === 'templated'
-        ? 'Rendering via Templated.io...'
-        : 'Rendering creatives...';
+      text.textContent = state.renderMode === 'falai'
+        ? 'Generating AI creatives with FLUX...'
+        : state.renderMode === 'templated'
+          ? 'Rendering via Templated.io...'
+          : 'Rendering creatives...';
 
       const res = await fetch('/api/render', { method: 'POST', body: formData });
       if (!res.ok) {
